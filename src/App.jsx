@@ -446,6 +446,8 @@ function CallbackForm() {
 }
 
 function Header() {
+  const [phoneDropdown, setPhoneDropdown] = useState(false);
+
   return (
     <>
       <div className="bg-navy-950 text-slate-200 text-xs py-2 px-4 border-b border-navy-800">
@@ -455,6 +457,7 @@ function Header() {
             <strong>Independent Travel Assistance Agency:</strong> Flights-Service.com is not
             affiliated with any airline. Service fees/commissions apply.
           </p>
+
           <span className="text-emerald-400 font-medium whitespace-nowrap">
             <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse mr-1" />
             Agents Available 24/7
@@ -470,15 +473,19 @@ function Header() {
             <a href="#services" className="hover:text-navy-900 transition-colors">
               Services
             </a>
+
             <a href="#how-it-works" className="hover:text-navy-900 transition-colors">
               How It Works
             </a>
+
             <a href="#transparency" className="hover:text-navy-900 transition-colors">
               Fee Transparency
             </a>
+
             <a href="#faq" className="hover:text-navy-900 transition-colors">
               FAQ
             </a>
+
             <a href="#policies" className="hover:text-navy-900 transition-colors">
               Policies
             </a>
@@ -491,10 +498,74 @@ function Header() {
               </p>
               <p className="text-xs font-medium text-emerald-700">Zero Hold-Time Routing</p>
             </div>
-            <CallButton className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap">
-              <Icon name="fa-phone-volume" className="animate-bounce" />
-              <span>{PHONE}</span>
-            </CallButton>
+
+            {/* Phone Dropdown */}
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setPhoneDropdown(!phoneDropdown)}
+                className="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-4 sm:px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap"
+              >
+                <Icon name="fa-phone-volume" className="animate-bounce" />
+
+                <span>{PHONE}</span>
+
+                <Icon
+                  name={phoneDropdown ? 'fa-chevron-up' : 'fa-chevron-down'}
+                  className="text-xs"
+                />
+              </button>
+
+              {phoneDropdown && (
+                <>
+                  {/* Outside Click Area */}
+                  <div className="fixed inset-0 z-40" onClick={() => setPhoneDropdown(false)} />
+
+                  {/* Dropdown Menu */}
+                  <div className="absolute right-0 top-full mt-3 w-64 bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden z-50">
+                    <div className="px-4 py-3 bg-slate-50 border-b border-slate-100">
+                      <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Select Your Country
+                      </p>
+                    </div>
+
+                    {/* USA Number */}
+                    <a
+                      href={`tel:${PHONE.replace(/[^+\d]/g, '')}`}
+                      onClick={() => setPhoneDropdown(false)}
+                      className="flex items-center gap-3 px-4 py-4 hover:bg-emerald-50 transition-colors"
+                    >
+                      <span className="text-2xl">🇺🇸</span>
+
+                      <div className="flex-1">
+                        <p className="text-xs text-slate-500 font-medium">USA Support</p>
+                        <p className="text-sm font-bold text-slate-800">{PHONE}</p>
+                      </div>
+
+                      <Icon name="fa-phone" className="text-emerald-600" />
+                    </a>
+
+                    <div className="border-t border-slate-100" />
+
+                    {/* India Number */}
+                    <a
+                      href="tel:+919220131958"
+                      onClick={() => setPhoneDropdown(false)}
+                      className="flex items-center gap-3 px-4 py-4 hover:bg-emerald-50 transition-colors"
+                    >
+                      <span className="text-2xl">🇮🇳</span>
+
+                      <div className="flex-1">
+                        <p className="text-xs text-slate-500 font-medium">India Support</p>
+                        <p className="text-sm font-bold text-slate-800">+91 92201 31958</p>
+                      </div>
+
+                      <Icon name="fa-phone" className="text-emerald-600" />
+                    </a>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
         </div>
       </header>
@@ -801,7 +872,6 @@ function FAQ() {
   );
 }
 
-
 function Footer({ onOpenPolicy }) {
   const year = new Date().getFullYear();
 
@@ -972,7 +1042,6 @@ function Footer({ onOpenPolicy }) {
     </footer>
   );
 }
-
 
 function PolicyModal({ policy, onClose }) {
   if (!policy) return null;
